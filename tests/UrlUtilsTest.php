@@ -8,14 +8,14 @@ use GoetasWebservices\XML\XSDReader\Utils\UrlUtils;
 
 class UrlUtilsTest extends BaseTest
 {
-    public function testHttpWithout()
+    public function testHttpWithout(): void
     {
         self::assertEquals('http://example.com/', UrlUtils::resolveRelativeUrl('http://example.com/', ''));
         self::assertEquals('http://example.com', UrlUtils::resolveRelativeUrl('http://example.com', ''));
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com/test', ''));
     }
 
-    public function testHttpPaths()
+    public function testHttpPaths(): void
     {
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com/', '/test'));
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com', '/test'));
@@ -24,7 +24,7 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('http://example.com/test/test', UrlUtils::resolveRelativeUrl('http://example.com/', '/test/test'));
     }
 
-    public function testHttpPathsParent()
+    public function testHttpPathsParent(): void
     {
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com/parent/', '/test'));
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com/parent', '/test'));
@@ -33,7 +33,7 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('http://example.com/test/test', UrlUtils::resolveRelativeUrl('http://example.com/parent/', '/test/test'));
     }
 
-    public function testHttpPathsParentRelative()
+    public function testHttpPathsParentRelative(): void
     {
         self::assertEquals('http://example.com/test', UrlUtils::resolveRelativeUrl('http://example.com/parent/', '../test'));
         self::assertEquals('http://example.com/test/', UrlUtils::resolveRelativeUrl('http://example.com/parent/', '../test/'));
@@ -41,7 +41,7 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('http://example.com/test/test', UrlUtils::resolveRelativeUrl('http://example.com/parent/', '../test/test'));
     }
 
-    public function testHttpAnchors()
+    public function testHttpAnchors(): void
     {
         self::assertEquals('http://example.com/#test', UrlUtils::resolveRelativeUrl('http://example.com/', '#test'));
         self::assertEquals('http://example.com/test#test', UrlUtils::resolveRelativeUrl('http://example.com/', 'test#test'));
@@ -50,7 +50,7 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('http://example.com/test/test#test', UrlUtils::resolveRelativeUrl('http://example.com', 'test/test#test'));
     }
 
-    public function testHttpQS()
+    public function testHttpQS(): void
     {
         self::assertEquals('http://example.com/?test=1', UrlUtils::resolveRelativeUrl('http://example.com/', '?test=1'));
         self::assertEquals('http://example.com/test?test=1', UrlUtils::resolveRelativeUrl('http://example.com/', 'test?test=1'));
@@ -59,7 +59,7 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('http://example.com/test/test?test=1', UrlUtils::resolveRelativeUrl('http://example.com', 'test/test?test=1'));
     }
 
-    public function testFilePaths()
+    public function testFilePaths(): void
     {
         self::assertEquals('file:///test', UrlUtils::resolveRelativeUrl('file:///', '/test'));
         self::assertEquals('file:///test', UrlUtils::resolveRelativeUrl('file:///', 'test'));
@@ -67,13 +67,13 @@ class UrlUtilsTest extends BaseTest
         self::assertEquals('file:///bar.xsd', UrlUtils::resolveRelativeUrl('file:///foo.xsd', 'bar.xsd'));
     }
 
-    public function testRegularPaths()
+    public function testRegularPaths(): void
     {
         self::assertEquals('/test', UrlUtils::resolveRelativeUrl('/', '/test'));
         self::assertEquals('/test', UrlUtils::resolveRelativeUrl('/', 'test'));
     }
 
-    public function testRegularPathsParent()
+    public function testRegularPathsParent(): void
     {
         self::assertEquals('/testing', UrlUtils::resolveRelativeUrl('/test/child', '../testing'));
     }

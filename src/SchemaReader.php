@@ -811,7 +811,7 @@ class SchemaReader
                     $this->loadTypeWithCallback(
                         $type->getSchema(),
                         $childNode,
-                        function (SimpleType $list) use ($type): void {
+                        static function (SimpleType $list) use ($type): void {
                             $type->setList($list);
                         }
                     );
@@ -862,7 +862,7 @@ class SchemaReader
                 $this->loadTypeWithCallback(
                     $type->getSchema(),
                     $childNode,
-                    function (SimpleType $unType) use ($type): void {
+                    static function (SimpleType $unType) use ($type): void {
                         $type->addUnion($unType);
                     }
                 );
@@ -987,7 +987,7 @@ class SchemaReader
                     $this->loadTypeWithCallback(
                         $type->getSchema(),
                         $childNode,
-                        function (Type $restType) use ($restriction): void {
+                        static function (Type $restType) use ($restriction): void {
                             $restriction->setBase($restType);
                         }
                     );
@@ -1163,7 +1163,7 @@ class SchemaReader
                     $this->loadTypeWithCallback(
                         $element->getSchema(),
                         $childNode,
-                        function (Type $type) use ($element): void {
+                        static function (Type $type) use ($element): void {
                             $element->setType($type);
                         }
                     );
@@ -1235,7 +1235,7 @@ class SchemaReader
         if (isset($this->loadedFiles[$file])) {
             $schema->addSchema($this->loadedFiles[$file]);
 
-            return function (): void {
+            return static function (): void {
             };
         }
 
@@ -1285,7 +1285,7 @@ class SchemaReader
 
     public function getGlobalSchema(): Schema
     {
-        if (!($this->globalSchema instanceof Schema)) {
+        if (!$this->globalSchema instanceof Schema) {
             $callbacks = [];
             $globalSchemas = [];
             /**
@@ -1324,7 +1324,7 @@ class SchemaReader
             }
         }
 
-        if (!($this->globalSchema instanceof Schema)) {
+        if (!$this->globalSchema instanceof Schema) {
             throw new TypeException('Global schema not discovered');
         }
 

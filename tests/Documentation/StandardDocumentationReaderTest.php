@@ -16,7 +16,7 @@ class StandardDocumentationReaderTest extends TestCase
         $this->reader = new StandardDocumentationReader();
     }
 
-    public function testItReturnsAString()
+    public function testItReturnsAString(): void
     {
         $element = $this->getSampleElement('Some sample text');
 
@@ -29,7 +29,7 @@ class StandardDocumentationReaderTest extends TestCase
         }
     }
 
-    public function testItReturnsTheTrimmedAnnotationDocumentationText()
+    public function testItReturnsTheTrimmedAnnotationDocumentationText(): void
     {
         $text = 'Some sample text';
         $element = $this->getSampleElement($text);
@@ -39,7 +39,7 @@ class StandardDocumentationReaderTest extends TestCase
         $this->assertSame($text, $result);
     }
 
-    public function testItReplacesTabsToSpacesInDocumentationText()
+    public function testItReplacesTabsToSpacesInDocumentationText(): void
     {
         $text = "Some\t\tsample text";
         $element = $this->getSampleElement($text);
@@ -49,7 +49,7 @@ class StandardDocumentationReaderTest extends TestCase
         $this->assertSame('Some sample text', $result);
     }
 
-    public function testItReplacesMultipleSpacesToSingleSpacesInDocumentationText()
+    public function testItReplacesMultipleSpacesToSingleSpacesInDocumentationText(): void
     {
         $text = 'Some    sample text';
         $element = $this->getSampleElement($text);
@@ -59,7 +59,7 @@ class StandardDocumentationReaderTest extends TestCase
         $this->assertSame('Some sample text', $result);
     }
 
-    public function testItReturnsAnEmptyStringWhenDocumentationIsNotFoundInElement()
+    public function testItReturnsAnEmptyStringWhenDocumentationIsNotFoundInElement(): void
     {
         $element = $this->getSampleElementWithoutDocumentation();
 

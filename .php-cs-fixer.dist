@@ -11,6 +11,7 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         '@Symfony:risky' => true,
         'combine_nested_dirname' => true,
+        'declare_strict_types' => true,
         'concat_space' => ['spacing' => 'one'],
         'fopen_flags' => false,
         'mb_str_functions' => true,
