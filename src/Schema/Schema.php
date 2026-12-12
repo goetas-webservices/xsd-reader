@@ -332,7 +332,7 @@ class Schema
     {
         $out = $this->findSomething('getType', $name, $namespace);
 
-        if (!($out instanceof Type)) {
+        if (!$out instanceof Type) {
             throw new TypeNotFoundException(sprintf("Can't find the %s named {%s}#%s.", 'Type', $namespace, $name));
         }
 
@@ -343,7 +343,7 @@ class Schema
     {
         $out = $this->findSomething('getGroup', $name, $namespace);
 
-        if (!($out instanceof Group)) {
+        if (!$out instanceof Group) {
             throw new TypeNotFoundException(sprintf("Can't find the %s named {%s}#%s.", 'Group', $namespace, $name));
         }
 
@@ -354,7 +354,7 @@ class Schema
     {
         $out = $this->findSomething('getElement', $name, $namespace);
 
-        if (!($out instanceof ElementDef)) {
+        if (!$out instanceof ElementDef) {
             throw new TypeNotFoundException(sprintf("Can't find the %s named {%s}#%s.", 'Element', $namespace, $name));
         }
 
@@ -365,7 +365,7 @@ class Schema
     {
         $out = $this->findSomething('getAttribute', $name, $namespace);
 
-        if (!($out instanceof AttributeItem)) {
+        if (!$out instanceof AttributeItem) {
             throw new TypeNotFoundException(sprintf("Can't find the %s named {%s}#%s.", 'Attribute', $namespace, $name));
         }
 
@@ -376,7 +376,7 @@ class Schema
     {
         $out = $this->findSomething('getAttributeGroup', $name, $namespace);
 
-        if (!($out instanceof AttributeGroup)) {
+        if (!$out instanceof AttributeGroup) {
             throw new TypeNotFoundException(sprintf("Can't find the %s named {%s}#%s.", 'AttributeGroup', $namespace, $name));
         }
 
